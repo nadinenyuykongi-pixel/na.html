@@ -3,9 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Eti's shopping</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+        <div class="header-inner">
+            <nav class="top-nav">
+                <div class="nav-logo">Eti's Boutique</div>
+                <div class="nav-links">
+                    <a href="#products">Products</a>
+                    <a href="#testimonials">Reviews</a>
+             a       <a href="#contacts">Contact</a>
+                </div>
+            </nav>
+            <h1>Eti's Shopping Boutique</h1>
+            <p>Elegant women’s fashion tailored for comfort, confidence, and timeless style.</p>
+            <div class="cart-summary">Cart: <span id="cart-count">0</span> items</div>
+            <div class="hero-banner">
+                <h2>Classic Collection</h2>
+                <p>Explore refined dresses, elegant knitwear, and everyday essentials with beautiful details.</p>
+                <a href="#products" class="button">Explore Collection</a>
+            </div>
+            <div class="hero-note">Free shipping on orders over $80 within Cameroon.</div>
+            <div class="product-search">
+                <input type="search" id="search-input" placeholder="Search products..." aria-label="Search products">
+                <button type="button" id="search-btn" class="button small">Search</button>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="new">New</button>
+                <button class="filter-btn" data-filter="best">Best Seller</button>
+                <button class="filter-btn" data-filter="evening">Evening</button>
+                <button class="filter-btn" data-filter="casual">Casual</button>
+            </div>
+        </div>
+    </header>
+    <section id="products" class="products">
+        <div class="product" data-name="Elegants pulover" data-price="35" data-category="new">
+            <span class="badge">New</span>
+            <img src="ha.png.jpg" width="300" height="200" alt="Elegants pulover">
+            <h3>Elegants pulover</h3>
+            <p class="price">$35</p>
+            <p class="desc">COzy  aqnd stylish for chilling days</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">Add to Cart</button>
+                <button class="product-btn details-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product" data-name="Evining Dress" data-price="55" data-category="evening best">
+            <span class="badge">Best seller</span>
+            <img src="li.png.jpg" width="300" height="200" alt="Evining Dress">
+            <h3>Evining Dress</h3>
+            <p class="price">$55</p>
+            <p class="desc">perfects for dinners and parties</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">Add to Cart</button>
+                <button class="product-btn details-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product" data-name="Evening Dress" data-price="55" data-category="evening">
+            <img src="mo.png.jpg" width="300" height="200" alt="Evining Dress">
+            <h3>Evining Dress</h3>
+            <p class="price">$55</p>
+            <p class="desc">perfects for dinners and parties</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">Add to Cart</button>
+                <button class="product-btn details-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product" data-name="CASUAL dress" data-price="40" data-category="casual">
+            <img src="NA.png.jpg" width="300" height="200" alt="CASUAL dress">
+            <h3>CASUAL dress</h3>
+            <p class="price">$40</p>
+            <p class="desc">Light weight and fashionable.</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">Add to Cart</button>
+                <button class="product-btn details-btn">View Details</button>
+            </div>
+        </div>
+        <div class="product" data-name="CASUAL dress" data-price="40" data-category="casual limited">
+            <span class="badge">Limited</span>
+            <img src="ba .png.jpg" width="300" height="200" alt="CASUAL dress">
+            <h3>CASUAL dress</h3>
+            <p class="price">$40</p>
+            <p class="desc">Light weight and fashionable.</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">Add to Cart</button>
+                <button class="product-btn details-btn">View Details</button>
+            </div>
+        </div>
+    </section>
+    <section class="highlights">
+        <h2>Why shop with Eti's?</h2>
+        <div class="highlight">
+            <h3>Fast Delivery</h3>
+            <p>Get your order in 3-5 days anywhere in Cameroon.</p>
+        </div>
+        <div class="highlight">
+            <h3>Trusted Quality</h3>
+            <p>Beautiful styles made from good fabrics you can wear every day.</p>
+        </div>
+        <div class="highlight">
+            <h3>Easy Support</h3>
+            <p>Contact us anytime by email or phone for help with your order.</p>
+        </div>
+    </section>
+    <section id="testimonials" class="testimonials">
+        <h2>Customer Love</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"The dresses arrived quickly and the quality is amazing. I feel so elegant!"</p>
+                <span>- Amina</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Great service and beautiful styles. I ordered two outfits and they were perfect."</p>
+                <span>- Rose</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Very classy collection. I love the cozy fit and the colors are stunning."</p>
+                <span>- Stella</span>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>we deliver nationwide! order now and receive your fashion in 3-5 days</p>
+        <p>&copy;2026 Eti's shopping</p>
+        <section id="contacts" class="contacts-section">
+            <div class="contact-card">
+                <h2>Need help?</h2>
+                <p>Send us a message for orders, styling advice, or fast delivery support.</p>
+                <div class="contact-details">
+                    <p><strong>Email:</strong> info@etisshopping.come</p>
+                    <p><strong>Phone:</strong> 671185355</p>
+                    <p><strong>Address:</strong> Buea, Cameroon</p>
+                </div>
+            </div>
+            <form class="contact-form" id="contact-form">
+                <input type="email" placeholder="Your email address" required>
+                <input type="text" placeholder="Your name" required>
+                <textarea placeholder="Message" required></textarea>
+                <button type="submit">Send message</button>
+            </form>
+        </section>
+    </footer>
+
+    
+
+
+
     
 </body>
 </html>

@@ -3,9 +3,348 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Eti's Boutique | Elegant Women's Fashion & Premium Style</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        :root{--max-width:1000px;--accent:#9b5de5}
+        html,body{height:100%}
+        body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;line-height:1.6;color:#222;margin:0;background:#fff;-webkit-font-smoothing:antialiased}
+        .container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+        header .header-inner{padding:2rem 1rem;text-align:center}
+        h1{font-size:2rem;margin:.25rem 0;letter-spacing:0.4px}
+        h2{font-size:1.25rem;margin:.5rem 0}
+        p{margin:.4rem 0;color:#333}
+        .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;padding:1rem}
+        .product img{width:100%;height:auto;display:block;border-radius:6px}
+        .button{background:var(--accent);color:#fff;padding:.5rem 1rem;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+        .price{font-weight:700;color:#111}
+        footer{padding:1.25rem;text-align:center;background:var(--accent);color:#fff}
+        footer p{color:inherit;margin:.25rem 0}
+        footer .contacts-section{background:transparent}
+        .responsibility-card{border-color:rgba(255,255,255,0.06)}
+        .responsibilities{padding:1rem 0}
+        .responsibilities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+        .responsibility-card{background:#fff;border:1px solid #eee;padding:1rem;border-radius:8px;text-align:left}
+        .responsibility-card h3{margin:.25rem 0}
+        @media(min-width:800px){h1{font-size:2.5rem}}
+        /* Modal & toast styles */
+        .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:60}
+        .modal.show{display:flex}
+        .modal-content{background:#fff;color:#111;max-width:720px;width:94%;padding:1rem;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.2);display:grid;grid-template-columns:1fr;gap:1rem}
+        .modal-content img{width:100%;height:auto;border-radius:6px}
+        .modal-close{background:transparent;border:0;font-size:1.25rem;cursor:pointer}
+        .toast{position:fixed;right:1rem;bottom:1rem;background:#111;color:#fff;padding:.6rem .9rem;border-radius:8px;opacity:0;transform:translateY(8px);transition:all .28s ease;z-index:80}
+        .toast.show{opacity:1;transform:none}
+        /* Cart drawer */
+        .cart-drawer{position:fixed;right:0;top:0;height:100%;width:360px;max-width:92vw;background:#fff;box-shadow:-18px 0 40px rgba(2,6,23,0.15);transform:translateX(110%);transition:transform .32s ease;z-index:90;padding:1rem;display:flex;flex-direction:column}
+        .cart-drawer.open{transform:translateX(0)}
+        .cart-items{flex:1;overflow:auto;margin-top:.5rem}
+        .cart-item{display:flex;gap:.6rem;align-items:center;padding:.5rem 0;border-bottom:1px solid #eee}
+        .cart-item img{width:64px;height:48px;object-fit:cover;border-radius:6px}
+        .qty-control{display:flex;gap:.4rem;align-items:center}
+        .cart-footer{border-top:1px solid #eee;padding-top:.75rem}
+        .small-icon{width:18px;height:18px;display:inline-block;vertical-align:middle}
+        /* gallery thumbnails in modal */
+        .modal-thumbs{display:flex;gap:.5rem;margin-top:.5rem}
+        .modal-thumbs img{width:64px;height:48px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+        .modal-thumbs img.active{border-color:var(--accent)}
+    </style>
 </head>
 <body>
-    
+    <header id="top">
+        <div class="header-inner">
+            <nav class="top-nav">
+                <div class="nav-brand" aria-label="Eti's Boutique logo">
+                    <span class="brand-mark">E</span>
+                    <span class="brand-text">Eti's Boutique</span>
+                </div>
+                <div class="nav-links" aria-label="Main navigation">
+                    <a href="#top">Home</a>
+                    <a href="#products">Collection</a>
+                    <a href="#testimonials">Reviews</a>
+                    <a href="#contacts" class="nav-contact-link">Contact</a>
+                </div>
+                <div class="top-controls" style="display:flex;gap:.5rem;align-items:center;margin-left:1rem">
+                    <select id="category-filter" aria-label="Category filter">
+                        <option value="all">All categories</option>
+                    </select>
+                    <select id="sort-select" aria-label="Sort products">
+                        <option value="default">Sort</option>
+                        <option value="price-asc">Price: low → high</option>
+                        <option value="price-desc">Price: high → low</option>
+                        <option value="name-asc">Name A → Z</option>
+                    </select>
+                    <button id="open-cart" class="button" aria-label="Open cart">Cart (<span id="cart-count">0</span>)</button>
+                </div>
+            </nav>
+            <h1>Eti's Shopping Boutique</h1>
+            <p>✨ Elegant Women's Fashion | Premium Quality | Nationwide Delivery ✨</p>
+            <div class="hero-banner">
+                <h2>Discover Timeless Elegance</h2>
+                <p>Handcrafted dresses, cozy knitwear, and everyday essentials designed for confidence and comfort. Made for women who appreciate quality and style.</p>
+                <a href="#products" class="button">🛍️ Shop Now</a>
+            </div>
+            <div class="hero-note">⭐ FREE SHIPPING on orders over $80 | 30-Day Returns | 3-5 Day Delivery</div>
+            <div class="product-search">
+                <input type="search" id="search-input" placeholder="Search products..." aria-label="Search products">
+                <button type="button" id="search-btn" class="button small">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+    <section class="products-intro" aria-label="Featured collection summary">
+        <div>
+            <p class="kicker">New arrivals</p>
+            <h2>Featured Collection</h2>
+        </div>
+        <div class="filters" aria-label="Product filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="new">New</button>
+            <button class="filter-btn" data-filter="evening">Evening</button>
+            <button class="filter-btn" data-filter="casual">Casual</button>
+        </div>
+    </section>
+    <section id="products" class="products" aria-label="Featured products">
+        <div class="product" data-name="Elegants pulover" data-price="35" data-category="new">
+            <span class="badge">🆕 NEW</span>
+            <img src="assets/images/ha.png.jpg" alt="Elegants pulover">
+            <h3>Elegants pulover</h3>
+            <p class="price">$35</p>
+            <p class="desc">Cozy and stylish for relaxing days.</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">🛒 Add to Cart</button>
+                <button class="product-btn details-btn">👁️ View Details</button>
+            </div>
+        </div>
+        <div class="product" data-name="Evening Dress" data-price="55" data-category="evening best">
+            <span class="badge">⭐ BESTSELLER</span>
+            <img src="assets/images/li.png.jpg" alt="Evening Dress">
+            <h3>Evening Dress</h3>
+            <p class="price">$55</p>
+            <p class="desc">Perfect for dinners and parties.</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">🛒 Add to Cart</button>
+                <button class="product-btn details-btn">👁️ View Details</button>
+            </div>
+        </div>
+        <div class="product" data-name="Classic Casual dress" data-price="40" data-category="casual limited">
+            <span class="badge">⏰ LIMITED</span>
+            <img src="assets/images/ba.png.jpg" alt="Classic Casual dress">
+            <h3>Classic Casual dress</h3>
+            <p class="price">$40</p>
+            <p class="desc">Lightweight and fashionable for every day.</p>
+            <div class="product-actions">
+                <button class="product-btn add-cart">🛒 Add to Cart</button>
+                <button class="product-btn details-btn">👁️ View Details</button>
+            </div>
+        </div>
+    </section>
+    <!-- Why Choose Us - Trust Section -->
+    <section class="highlights">
+        <h2>Why Choose Eti's Boutique?</h2>
+        <div class="highlight">
+            <h3>⚡ Lightning Fast Delivery</h3>
+            <p>Get your perfect outfit in just 3-5 days, anywhere in Cameroon. We prioritize speed without compromising quality.</p>
+        </div>
+        <div class="highlight">
+            <h3>✨ Premium Quality Fabrics</h3>
+            <p>Every piece is crafted with care using high-quality materials that feel amazing and last longer.</p>
+        </div>
+        <div class="highlight">
+            <h3>💯 Trusted by Thousands</h3>
+            <p>Join thousands of satisfied customers who love Eti's unique collection and exceptional service.</p>
+        </div>
+        <div class="highlight">
+            <h3>🎁 Easy Returns & Support</h3>
+            <p>Not in love? 30-day returns. Need help? We're here 24/7 via email and phone.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="responsibilities">
+        <h2>Our Services & Commitments</h2>
+        <div class="responsibilities-grid">
+            <div class="responsibility-card">
+                <h3>💳 Hassle-Free Returns</h3>
+                <p>Change your mind? 30-day returns on unworn items with full refunds. No questions asked.</p>
+            </div>
+            <div class="responsibility-card">
+                <h3>✂️ Custom & Tailoring</h3>
+                <p>Need alterations? We offer custom orders and professional tailoring to fit you perfectly.</p>
+            </div>
+            <div class="responsibility-card">
+                <h3>🌿 Eco-Conscious</h3>
+                <p>We're committed to sustainable practices and responsible sourcing for a better future.</p>
+            </div>
+            <div class="responsibility-card">
+                <h3>🏪 Wholesale Available</h3>
+                <p>Retailers & boutiques: Inquire about bulk orders, wholesale pricing, and partnerships.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Product details modal -->
+    <div id="product-modal" class="modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div>
+                <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+                <h3 id="modal-title"></h3>
+                <p id="modal-price" class="price"></p>
+                <p id="modal-desc"></p>
+                <div style="margin-top:.5rem">
+                    <button id="modal-add" class="button">Add to cart</button>
+                </div>
+            </div>
+            <div>
+                <img id="modal-img" src="" alt="Product image">
+                <div class="modal-thumbs" id="modal-thumbs" aria-hidden="false"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container (dynamic toasts appended) -->
+    <div id="toast-root" aria-hidden="true"></div>
+
+    <!-- Cart drawer -->
+    <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+            <h3>Your cart</h3>
+            <button id="close-cart" class="modal-close" aria-label="Close cart">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div style="display:flex;justify-content:space-between;align-items:center"><strong>Total</strong><strong id="cart-total">$0</strong></div>
+            <div style="margin-top:.5rem;display:flex;gap:.5rem"><button id="checkout-btn" class="button">Checkout</button><button id="clear-cart" class="button" style="background:#eee;color:#111">Clear</button></div>
+        </div>
+    </aside>
+
+    <!-- Social Proof Section -->
+    <section id="testimonials" class="testimonials">
+        <h2>💬 What Our Customers Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"The dresses arrived in 4 days and the quality is absolutely stunning! I feel confident and beautiful in every piece."</p>
+                <span>⭐⭐⭐⭐⭐ Amina M.</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Eti's service is incredible. The styles are classy and timeless. I've already ordered three times this month!"</p>
+                <span>⭐⭐⭐⭐⭐ Rose K.</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Best online shopping experience! Premium fabrics, elegant designs, and customer support that actually cares."</p>
+                <span>⭐⭐⭐⭐⭐ Stella T.</span>
+            </div>
+        </div>
+    </section>
+    <!-- Email CTA Section -->
+    <section class="email-cta">
+        <div class="email-cta-inner">
+            <h2>🎉 Get Exclusive Offers & First Access</h2>
+            <p>Subscribe to our list and receive 10% off your first order, plus early access to new collections, style tips, and special promotions!</p>
+            <form id="email-signup" class="email-signup" aria-label="Email signup">
+                <input type="email" name="email" placeholder="Enter your email address" required>
+                <button type="submit" class="button">Get My 10% Off 🎁</button>
+            </form>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <p>🚚 We deliver nationwide! Order now and receive your fashion in 3–5 days | Same-day processing on weekdays</p>
+        <section id="contacts" class="contacts-section">
+            <div class="contact-card">
+                <p class="eyebrow">Customer support</p>
+                <h2>📞 Need Help?</h2>
+                <p>Our team is here to help with orders, styling advice, delivery support, and more. Reach out anytime!</p>
+                <div class="contact-badges" aria-label="Support highlights">
+                    <span>Fast replies</span>
+                    <span>Styling help</span>
+                    <span>Nationwide delivery</span>
+                </div>
+                <ul class="contact-meta">
+                    <li><strong>📱 Phone:</strong> +237 671185355</li>
+                    <li><strong>📍 Address:</strong> Buea, Cameroon</li>
+                    <li><strong>⏰ Hours:</strong> Mon-Fri 9AM-6PM, Sat 10AM-4PM</li>
+                </ul>
+                <div class="social-row" aria-label="Social media links">
+                    <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">Facebook</a>
+                    <a href="https://wa.me/237671185355" target="_blank" rel="noreferrer" aria-label="WhatsApp">WhatsApp</a>
+                </div>
+                <button type="button" class="button secondary open-contact-modal">Message us</button>
+            </div>
+            <form class="contact-form" id="contact-form">
+                <h2>💌 Get in Touch</h2>
+                <p class="message-intro">Have a question about sizing, shipping, or styling? We'd love to hear from you!</p>
+                <label>
+                    <span>Your Name</span>
+                    <input type="text" placeholder="Full name" required>
+                </label>
+                <label>
+                    <span>Your Email</span>
+                    <input type="email" placeholder="your.email@example.com" required>
+                </label>
+                <label class="message-field">
+                    <span>Message</span>
+                    <textarea name="message" placeholder="Tell us how we can help..." required></textarea>
+                    <div class="message-footer">
+                        <small>We usually reply within 24 hours.</small>
+                        <small class="char-counter">0/500</small>
+                    </div>
+                </label>
+                <button type="submit" class="button">Send Message 📤</button>
+                <p class="form-status" aria-live="polite"></p>
+            </form>
+            <div class="map-card" aria-label="Location map panel">
+                <div class="map-pin">📍</div>
+                <h3>Visit our boutique</h3>
+                <p>Buea, Cameroon</p>
+                <a href="https://maps.google.com/?q=Buea+Cameroon" target="_blank" rel="noreferrer">Open map</a>
+            </div>
+        </section>
+        <p style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">&copy; 2026 Eti's Boutique. All rights reserved. | <a href="#" style="color: inherit;">Privacy Policy</a> | <a href="#" style="color: inherit;">Terms of Service</a></p>
+    </footer>
+
+    <div id="contact-modal" class="contact-modal" aria-hidden="true">
+        <div class="contact-modal-content" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+            <button type="button" class="close-contact-modal" aria-label="Close contact form">×</button>
+            <div class="modal-state modal-form-state active" data-state="form">
+                <h2 id="contact-modal-title">💌 Send us a message</h2>
+                <form class="contact-form modal-form" id="contact-form-modal">
+                    <label>
+                        <span>Your Name</span>
+                        <input type="text" placeholder="Full name" required>
+                    </label>
+                    <label>
+                        <span>Your Email</span>
+                        <input type="email" placeholder="your.email@example.com" required>
+                    </label>
+                    <label class="message-field">
+                        <span>Message</span>
+                        <textarea name="message" placeholder="Tell us how we can help..." required></textarea>
+                        <div class="message-footer">
+                            <small>We usually reply within 24 hours.</small>
+                            <small class="char-counter">0/500</small>
+                        </div>
+                    </label>
+                    <button type="submit" class="button">Send Message 📤</button>
+                    <p class="form-status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="modal-state modal-success-state" data-state="success">
+                <div class="success-icon">✓</div>
+                <h2>Thank you!</h2>
+                <p>Your message has been sent successfully. We’ll get back to you soon.</p>
+                <div class="success-actions">
+                    <button type="button" class="button close-success-modal">Close</button>
+                    <button type="button" class="button secondary send-another-btn">Send another</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+
 </body>
 </html>
